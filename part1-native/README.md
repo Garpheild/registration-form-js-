@@ -7,7 +7,7 @@
 
 Откройте `index.html` в браузере.
 
-Тестовые данные: `admin@mail.ru` / `secret123`
+  Тестовые данные: `admin@mail.ru` / `secret123`
 
 
 

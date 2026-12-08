@@ -11,6 +11,7 @@ const passwordError = document.getElementById('password-error');
 const successDiv = document.getElementById('success');
 const displayLogin = document.getElementById('displayLogin');
 const logoutBtn = document.getElementById('logoutBtn');
+const accessibilityToggle = document.getElementById('accessibility-toggle');
 
 
 function validateLogin(val) {
@@ -45,9 +46,18 @@ const clearError = (el, input) => {
 
 function restoreSession() {
   const saved = localStorage.getItem('savedLogin');
+  const sessionActive = localStorage.getItem('sessionActive');
+  const isLowVision = localStorage.getItem('lowVision');
+
   if (saved) {
     loginInput.value = saved;
     rememberMe.checked = true;
+  }
+  if (sessionActive === 'true' && saved) {
+    showSuccess(saved);
+  }
+  if (isLowVision === 'true') {
+    document.body.classList.add('low-vision');
   }
 }
 
@@ -73,6 +83,7 @@ function logout() {
   clearError(loginError, loginInput);
   clearError(passwordError, passwordInput);
   localStorage.removeItem('savedLogin');
+  localStorage.removeItem('sessionActive');
 }
 
 form.addEventListener('submit', (e) => {
@@ -114,8 +125,10 @@ form.addEventListener('submit', (e) => {
     if (login === VALID_LOGIN && password === VALID_PASSWORD) {
       if (rememberMe.checked) {
         localStorage.setItem('savedLogin', login);
+        localStorage.setItem('sessionActive', 'true');
       } else {
         localStorage.removeItem('savedLogin');
+        localStorage.removeItem('sessionActive');
       }
       showSuccess(login);
     } else {
@@ -146,9 +159,15 @@ passwordInput.addEventListener('input', () => {
 });
 
 logoutBtn.addEventListener('click', logout);
+accessibilityToggle.addEventListener('click', () => {
+  const isEnabled = document.body.classList.toggle('low-vision');
+  localStorage.setItem('lowVision', isEnabled);
+});
 
 document.querySelectorAll('.btn').forEach(btn => {
-  btn.addEventListener('click', () => alert('Пока недоступно'));
+  btn.addEventListener('click', () => alert('Пока что нельзя'));
 });
+
+document.querySelector('.btn-gosuslugi').addEventListener('click', () => alert('Также ваш IP-адрес был отправлен в РКН'));
 
 restoreSession();
